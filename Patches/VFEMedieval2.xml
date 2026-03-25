@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- VFE Medieval 2: Castle walls, palisades, timbered walls
+     TtP formula: Wall 5→250 stuff (50x), 450→3200 HP (7.11x)
+     VFEM2_CastleWall:           10 stuff, 750 HP  →  500 stuff, 5333 HP
+     VFEM2_DamagedCastleWall:    10 stuff, 750 HP  →  500 stuff, 5333 HP
+     VFEM2_LowCastleWall:         8 stuff, 500 HP  →  400 stuff, 3556 HP
+     VFEM2_DamagedLowCastleWall:  8 stuff, 500 HP  →  400 stuff, 3556 HP
+     VFEM2_Palisade:               3 stuff, 150 HP  →  150 stuff, 1067 HP
+     VFEM2_TimberedWall:           5 stuff, 400 HP  →  250 stuff, 2844 HP
+     VFEM2_ClothWall:              5 stuff,  20 HP  →   50 stuff,  142 HP (10x cost — fragile wall, reduced multiplier) -->
+<Patch>
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>Vanilla Factions Expanded - Medieval 2</li>
+        </mods>
+        <match Class="PatchOperationSequence">
+            <success>Always</success>
+            <operations>
+                <!-- VFEM2_CastleWall: 10→500 stuff, 750→5333 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="VFEM2_CastleWall"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>500</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="VFEM2_CastleWall"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>5333</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- VFEM2_DamagedCastleWall: 10→500 stuff, 750→5333 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="VFEM2_DamagedCastleWall"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>500</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="VFEM2_DamagedCastleWall"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>5333</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- VFEM2_LowCastleWall: 8→400 stuff, 500→3556 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="VFEM2_LowCastleWall"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>400</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="VFEM2_LowCastleWall"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>3556</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- VFEM2_DamagedLowCastleWall: 8→400 stuff, 500→3556 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="VFEM2_DamagedLowCastleWall"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>400</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="VFEM2_DamagedLowCastleWall"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>3556</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- VFEM2_Palisade: 3→150 stuff, 150→1067 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="VFEM2_Palisade"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>150</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="VFEM2_Palisade"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>1067</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- VFEM2_TimberedWall: 5→250 stuff, 400→2844 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="VFEM2_TimberedWall"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>250</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="VFEM2_TimberedWall"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>2844</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- VFEM2_ClothWall: 5→50 stuff, 20→142 HP (reduced 10x cost — tent-like, not fortification) -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="VFEM2_ClothWall"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>50</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="VFEM2_ClothWall"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>142</MaxHitPoints>
+                    </value>
+                </li>
+            </operations>
+        </match>
+    </Operation>
+</Patch>

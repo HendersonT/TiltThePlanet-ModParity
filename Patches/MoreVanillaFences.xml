@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- More Vanilla Fences: Fences and gates
+     TtP actual values: Fence 1->40 stuff (40x), 40->250 HP (6.25x)
+                        FenceGate 25->60 stuff (2.4x), 20->400 HP (20x)
+                        Door 25->50 stuff (2x), 350->600 HP (1.71x)
+
+     Impassable fences (fence analog: 40x cost, 6.25x HP):
+     Fence_Bar:        3 stuff, 150 HP  ->  120 stuff, 938 HP
+     Fence_Chainlink:  3 stuff, 130 HP  ->  120 stuff, 813 HP
+     Fence_Closeboard: 4 stuff, 154 HP  ->  160 stuff, 963 HP
+     Fence_Farm:       3 stuff, 77 HP   ->  120 stuff, 481 HP
+     Fence_Solid:      3 stuff, 108 HP  ->  120 stuff, 675 HP
+
+     Impassable + holdsRoof (wall analog: 50x cost, 7.11x HP):
+     Fence_BrickTall:  4 stuff, 154 HP  ->  200 stuff, 1095 HP
+
+     PassThroughOnly fences (light fence: 20x cost, 4x HP):
+     Fence_BrickShort: 3 stuff, 130 HP  ->  60 stuff, 520 HP
+     Fence_Picket:     2 stuff, 61 HP   ->  40 stuff, 244 HP
+
+     Gates (fence gate analog: 2.4x cost, 1.71x HP):
+     Gate_Bar:         25 stuff, 150 HP  ->  60 stuff, 257 HP
+     Gate_Chainlink:   25 stuff, 130 HP  ->  60 stuff, 222 HP
+     Gate_Closeboard:  25 stuff, 154 HP  ->  60 stuff, 263 HP
+     Gate_Farm:        25 stuff, 77 HP   ->  60 stuff, 132 HP
+     Gate_Round:       25 stuff, 108 HP  ->  60 stuff, 185 HP
+     Gate_Square:      25 stuff, 108 HP  ->  60 stuff, 185 HP
+     Gate_Stone:       25 stuff, 154 HP  ->  60 stuff, 263 HP -->
+<Patch>
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>More Vanilla Fences</li>
+        </mods>
+        <match Class="PatchOperationSequence">
+            <operations>
+                <!-- === Impassable Fences (40x cost, 6.25x HP) === -->
+
+                <!-- Fence_Bar: 3 -> 120 stuff, 150 -> 938 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Fence_Bar"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>120</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Fence_Bar"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>938</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- Fence_Chainlink: 3 -> 120 stuff, 130 -> 813 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Fence_Chainlink"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>120</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Fence_Chainlink"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>813</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- Fence_Closeboard: 4 -> 160 stuff, 154 -> 963 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Fence_Closeboard"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>160</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Fence_Closeboard"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>963</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- Fence_Farm: 3 -> 120 stuff, 77 -> 481 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Fence_Farm"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>120</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Fence_Farm"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>481</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- Fence_Solid: 3 -> 120 stuff, 108 -> 675 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Fence_Solid"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>120</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Fence_Solid"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>675</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- === Impassable + holdsRoof (wall analog: 50x cost, 7.11x HP) === -->
+
+                <!-- Fence_BrickTall: 4 -> 200 stuff, 154 -> 1095 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Fence_BrickTall"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>200</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Fence_BrickTall"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>1095</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- === PassThroughOnly Fences (decorative: 20x cost, 4x HP) === -->
+
+                <!-- Fence_BrickShort: 3 -> 60 stuff, 130 -> 520 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Fence_BrickShort"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>60</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Fence_BrickShort"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>520</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- Fence_Picket: 2 -> 40 stuff, 61 -> 244 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Fence_Picket"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>40</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Fence_Picket"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>244</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- === Gates (fence gate analog: 2.4x cost, 1.71x HP) === -->
+
+                <!-- Gate_Bar: 25 -> 60 stuff, 150 -> 257 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Gate_Bar"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>60</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Gate_Bar"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>257</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- Gate_Chainlink: 25 -> 60 stuff, 130 -> 222 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Gate_Chainlink"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>60</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Gate_Chainlink"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>222</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- Gate_Closeboard: 25 -> 60 stuff, 154 -> 263 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Gate_Closeboard"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>60</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Gate_Closeboard"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>263</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- Gate_Farm: 25 -> 60 stuff, 77 -> 132 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Gate_Farm"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>60</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Gate_Farm"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>132</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- Gate_Round: 25 -> 60 stuff, 108 -> 185 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Gate_Round"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>60</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Gate_Round"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>185</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- Gate_Square: 25 -> 60 stuff, 108 -> 185 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Gate_Square"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>60</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Gate_Square"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>185</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- Gate_Stone: 25 -> 60 stuff, 154 -> 263 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Gate_Stone"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>60</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Gate_Stone"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>263</MaxHitPoints>
+                    </value>
+                </li>
+            </operations>
+        </match>
+    </Operation>
+</Patch>

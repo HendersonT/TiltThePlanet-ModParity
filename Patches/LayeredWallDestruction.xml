@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layered Wall Destruction: Damaged wall variants (loophole, breached, rubble)
+     These are partially-destroyed wall states that can also be built directly.
+     TtP actual: Wall 450->3200 HP (7.11x). Cost uses reduced 20x multiplier.
+     Wall_Destr_Shootable: 5 stuff, 100 HP  →  100 stuff, 711 HP
+     Wall_Destr_Climbable: 5 stuff, 100 HP  →  100 stuff, 711 HP
+     Wall_Destr_Rubble:    (no cost), 50 HP →  (no cost), 356 HP -->
+<Patch>
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>Layered Wall Destruction</li>
+        </mods>
+        <match Class="PatchOperationSequence">
+            <operations>
+                <!-- Wall_Destr_Shootable (loophole wall - buildable) -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Wall_Destr_Shootable"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>100</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Wall_Destr_Shootable"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>711</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- Wall_Destr_Climbable (breached wall - buildable) -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Wall_Destr_Climbable"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>100</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Wall_Destr_Climbable"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>711</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- Wall_Destr_Rubble (rubble - spawned, not built, only HP matters) -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Wall_Destr_Rubble"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>356</MaxHitPoints>
+                    </value>
+                </li>
+            </operations>
+        </match>
+    </Operation>
+</Patch>

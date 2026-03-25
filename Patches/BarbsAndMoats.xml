@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Barbs And Moats: Trench walls
+     TtP actual values: Wall 5->250 stuff (50x), 450->3200 HP (7.11x)
+
+     Full wall (50x costStuffCount, 7.11x HP):
+     TrenchWalls: 10 stuff, 300 HP  ->  500 stuff, 2133 HP
+
+     RazorWire and RazorWireGate use costList (fixed Steel), not stuffCategories,
+     so TtP material scaling does not apply to them. -->
+<Patch>
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>Barbs And Moats</li>
+        </mods>
+        <match Class="PatchOperationSequence">
+            <operations>
+                <!-- TrenchWalls: 10 -> 500 stuff, 300 -> 2133 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="TrenchWalls"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>500</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="TrenchWalls"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>2133</MaxHitPoints>
+                    </value>
+                </li>
+            </operations>
+        </match>
+    </Operation>
+</Patch>

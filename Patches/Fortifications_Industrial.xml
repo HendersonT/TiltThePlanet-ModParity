@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fortifications - Industrial: Sandbags, sandbag walls, tank traps
+     TtP actual: Wall 5->250 stuff (50x), 450->3200 HP (7.11x)
+     FT_Sandbag:     7 stuff (Fabric), 400 HP, PassThroughOnly  →  280 stuff, 1000 HP (cover, no TtP ref)
+     FT_WallSandbag: 10 stuff (Fabric), 600 HP, Impassable      →  500 stuff, 4267 HP (wall analog)
+     FT_TankTrap:    Concrete x5, 800 HP                         →  Concrete x50, 3200 HP (obstacle, no TtP ref) -->
+<Patch>
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>Fortifications - Industrial</li>
+        </mods>
+        <match Class="PatchOperationSequence">
+            <operations>
+                <!-- FT_Sandbag (cover, not a full wall - fence-like ratios) -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_Sandbag"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>280</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_Sandbag"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>1000</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- FT_WallSandbag (full impassable wall - wall ratios) -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_WallSandbag"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>500</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_WallSandbag"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>4267</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- FT_TankTrap (obstacle - 10x costList, 4x HP) -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_TankTrap"]/costList/FT_BlocksConcrete</xpath>
+                    <value>
+                        <FT_BlocksConcrete>50</FT_BlocksConcrete>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_TankTrap"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>3200</MaxHitPoints>
+                    </value>
+                </li>
+            </operations>
+        </match>
+    </Operation>
+</Patch>

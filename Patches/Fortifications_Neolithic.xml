@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fortifications - Neolithic: Wooden palisades, doors, spikes
+     Palisades are impassable walls (Woody stuff) but don't hold roofs - fence analog.
+     TtP actual: Fence 1->40 stuff (40x), 40->250 HP (6.25x)
+                 Door 25->50 stuff (2x), 350->600 HP (1.71x)
+     FT_Palisade:           8 stuff, 500 HP   →  320 stuff, 3125 HP
+     FT_Palisade_Corner:    8 stuff, 500 HP   →  320 stuff, 3125 HP
+     FT_Palisade_Embrasures:8 stuff, 500 HP   →  320 stuff, 3125 HP
+     FT_PalisadeDoor:       30 stuff, 400 HP  →  60 stuff, 684 HP (door ratio 2x cost, 1.71x HP)
+     FT_CavalrySpike:       WoodLog x6, 100HP →  WoodLog x60, 400 HP (trap, no TtP reference) -->
+<Patch>
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>Fortifications - Neolithic</li>
+        </mods>
+        <match Class="PatchOperationSequence">
+            <operations>
+                <!-- FT_Palisade -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_Palisade"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>320</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_Palisade"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>3125</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- FT_Palisade_Corner -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_Palisade_Corner"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>320</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_Palisade_Corner"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>3125</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- FT_Palisade_Embrasures -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_Palisade_Embrasures"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>320</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_Palisade_Embrasures"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>3125</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- FT_PalisadeDoor (door analog: 2x cost, 1.71x HP) -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_PalisadeDoor"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>60</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_PalisadeDoor"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>684</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- FT_CavalrySpike (trap: ~10x costList, ~4x HP — no TtP reference for traps) -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_CavalrySpike"]/costList/WoodLog</xpath>
+                    <value>
+                        <WoodLog>60</WoodLog>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_CavalrySpike"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>400</MaxHitPoints>
+                    </value>
+                </li>
+            </operations>
+        </match>
+    </Operation>
+</Patch>

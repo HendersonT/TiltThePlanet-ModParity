@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+    <name>Tilt the Planet - Mod Building Parity</name>
+    <author>Tyler</author>
+    <packageId>tyler.tilttplanet.modparity</packageId>
+    <supportedVersions>
+        <li>1.6</li>
+    </supportedVersions>
+    <description>Adjusts costStuffCount and MaxHitPoints for structural buildings added by mods to maintain parity with Tilt the Planet's Material Realism system.
+
+Without this patch, mod-added walls, palisades, embrasures, and fortifications remain at their original cost/HP values while vanilla walls are dramatically rebalanced by Tilt the Planet - creating inconsistencies where a wooden palisade costs more than a stone wall, or a castle wall has less HP than a basic wall.
+
+Affected mods:
+- Fortifications - Medieval
+- Fortifications - Neolithic
+- Fortifications - Industrial
+- Fortification Industrial - Citadel
+- Vanilla Factions Expanded - Medieval 2
+- Vanilla Furniture Expanded - Medical Module
+- [HRK] Vanilla Expanded Extra Embrasures
+- Layered Wall Destruction
+- More Vanilla Fences
+- ReBuild: Doors and Corners
+- Barbs And Moats
+
+Requires: Tilt the Planet! - Realism Overhaul with Material Realism enabled.</description>
+    <modDependencies>
+        <li>
+            <packageId>sjaandi.realtiltmod</packageId>
+            <displayName>Tilt the Planet! - Realism Overhaul</displayName>
+        </li>
+    </modDependencies>
+    <loadAfter>
+        <li>sjaandi.realtiltmod</li>
+        <li>VanillaExpanded.VFEMedical</li>
+        <li>Aoba.Fortress.Industrial</li>
+        <li>Aoba.Fortress.Medieval</li>
+        <li>Aoba.Fortress.Neolithic</li>
+        <li>Aoba.Fortress.Industrial.Citadel</li>
+        <li>Harkon.VEAddOn.VanillaExpandedExtraEmbrasures</li>
+        <li>Keshash.LayeredWallDestruction</li>
+        <li>Jiopaba.Fences</li>
+        <li>ReBuild.COTR.DoorsAndCorners</li>
+        <li>SgtBruce.BarbsAndMoats</li>
+        <li>OskarPotocki.VFE.Medieval2</li>
+    </loadAfter>
+</ModMetaData>

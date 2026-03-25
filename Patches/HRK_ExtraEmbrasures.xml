@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [HRK] Vanilla Expanded Extra Embrasures: Castle and armored embrasures
+     These are walls with firing ports - less material than solid walls.
+     TtP actual: Wall 5->250 stuff (50x), 450->3200 HP (7.11x)
+     HRK_CastleWallEmbrasure: 10 stuff (Stony), 700 HP     →  500 stuff, 4978 HP
+     HRK_ArmoredEmbrasure:    10 stuff (Metallic), 640 HP   →  500 stuff, 4550 HP
+     HRK_RusticEmbrasure:     5 stuff (all cats), 185 HP    →  250 stuff, 1316 HP -->
+<Patch>
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>[HRK] Vanilla Expanded Extra Embrasures</li>
+        </mods>
+        <match Class="PatchOperationSequence">
+            <operations>
+                <!-- HRK_CastleWallEmbrasure -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="HRK_CastleWallEmbrasure"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>500</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="HRK_CastleWallEmbrasure"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>4978</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- HRK_ArmoredEmbrasure -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="HRK_ArmoredEmbrasure"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>500</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="HRK_ArmoredEmbrasure"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>4550</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- HRK_RusticEmbrasure -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="HRK_RusticEmbrasure"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>250</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="HRK_RusticEmbrasure"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>1316</MaxHitPoints>
+                    </value>
+                </li>
+            </operations>
+        </match>
+    </Operation>
+</Patch>

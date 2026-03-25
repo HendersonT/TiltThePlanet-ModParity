@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fortifications - Medieval: Castle walls and embrasures
+     TtP actual: Wall 5->250 stuff (50x), 450->3200 HP (7.11x)
+     FT_CastleWall:           20 stuff, 1000 HP  →  1000 stuff, 7111 HP
+     FT_CastleWallEmbrasures: 15 stuff, 800 HP   →  750 stuff, 5689 HP -->
+<Patch>
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>Fortifications - Medieval</li>
+        </mods>
+        <match Class="PatchOperationSequence">
+            <operations>
+                <!-- FT_CastleWall: costStuffCount 20 → 1000 -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_CastleWall"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>1000</costStuffCount>
+                    </value>
+                </li>
+                <!-- FT_CastleWall: MaxHitPoints 1000 → 7111 -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_CastleWall"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>7111</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- FT_CastleWallEmbrasures: costStuffCount 15 → 750 -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_CastleWallEmbrasures"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>750</costStuffCount>
+                    </value>
+                </li>
+                <!-- FT_CastleWallEmbrasures: MaxHitPoints 800 → 5689 -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_CastleWallEmbrasures"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>5689</MaxHitPoints>
+                    </value>
+                </li>
+            </operations>
+        </match>
+    </Operation>
+</Patch>

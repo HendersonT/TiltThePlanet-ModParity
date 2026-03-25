@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vanilla Furniture Expanded - Medical Module: Sterile wall
+     Uses fixed costList (Silver + Steel), not costStuffCount.
+     TtP actual: Wall 450->3200 HP (7.11x). costList items 10x.
+     VFEM_Wall_Sterile: Silver 20 + Steel 5, 450 HP  →  Silver 200 + Steel 50, 3200 HP -->
+<Patch>
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>Vanilla Furniture Expanded - Medical Module</li>
+        </mods>
+        <match Class="PatchOperationSequence">
+            <operations>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="VFEM_Wall_Sterile"]/costList/Silver</xpath>
+                    <value>
+                        <Silver>200</Silver>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="VFEM_Wall_Sterile"]/costList/Steel</xpath>
+                    <value>
+                        <Steel>50</Steel>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="VFEM_Wall_Sterile"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>3200</MaxHitPoints>
+                    </value>
+                </li>
+            </operations>
+        </match>
+    </Operation>
+</Patch>

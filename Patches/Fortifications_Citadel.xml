@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fortification Industrial - Citadel: Stone palisades (Stony stuff)
+     Same base stats as wooden palisades but using stone.
+     TtP actual: Fence 1->40 stuff (40x), 40->250 HP (6.25x)
+     FT_Stony_Palisade:               8 stuff, 500 HP  →  320 stuff, 3125 HP
+     FT_Stony_Palisade_Corner:        8 stuff, 550 HP  →  320 stuff, 3438 HP
+     FT_Stony_Palisade_Embrasures:    8 stuff, 550 HP  →  320 stuff, 3438 HP
+     FT_Stony_Palisade_CornerEmbrasures: 8 stuff, 550 HP → 320 stuff, 3438 HP -->
+<Patch>
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>Fortification Industrial - Citadel</li>
+        </mods>
+        <match Class="PatchOperationSequence">
+            <operations>
+                <!-- FT_Stony_Palisade -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_Stony_Palisade"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>320</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_Stony_Palisade"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>3125</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- FT_Stony_Palisade_Corner -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_Stony_Palisade_Corner"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>320</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_Stony_Palisade_Corner"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>3438</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- FT_Stony_Palisade_Embrasures -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_Stony_Palisade_Embrasures"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>320</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_Stony_Palisade_Embrasures"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>3438</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- FT_Stony_Palisade_CornerEmbrasures -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_Stony_Palisade_CornerEmbrasures"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>320</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="FT_Stony_Palisade_CornerEmbrasures"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>3438</MaxHitPoints>
+                    </value>
+                </li>
+            </operations>
+        </match>
+    </Operation>
+</Patch>

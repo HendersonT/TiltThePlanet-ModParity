@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ReBuild: Doors and Corners - Walls and wall reinforcement
+     TtP actual values: Wall 5->250 stuff (50x), 450->3200 HP (7.11x)
+     costList items: 10x (per existing VFE Medical precedent)
+
+     Full walls (50x costStuffCount, 7.11x HP, 10x costList):
+     RB_RusticWall:                3 stuff, 200 HP              ->  150 stuff, 1422 HP
+     RB_OrnateWall:                12 stuff + 2 Gold, 300 HP    ->  600 stuff + 20 Gold, 2133 HP
+     RB_ClerestoryWall:            3 stuff + 2 Glass, 200 HP    ->  150 stuff + 20 Glass, 1422 HP
+     RB_ReinforcedClerestoryWall:  3 stuff + 2 BGlass, 300 HP   ->  150 stuff + 20 BGlass, 2133 HP
+     RB_GlassWall:                 1 stuff + 4 Glass, 200 HP    ->  50 stuff + 40 Glass, 1422 HP
+     RB_ReinforcedGlassWall:       1 stuff + 4 BGlass, 300 HP   ->  50 stuff + 40 BGlass, 2133 HP
+     RB_CellWall:                  5 stuff, 250 HP              ->  250 stuff, 1778 HP
+     RB_BarriersWall:              5 stuff, 200 HP              ->  250 stuff, 1422 HP
+
+     Wall reinforcement (50x cost, 7.11x HP):
+     RB_OverwallArmor:             15 stuff, 750 HP             ->  750 stuff, 5333 HP -->
+<Patch>
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>ReBuild: Doors and Corners</li>
+        </mods>
+        <match Class="PatchOperationSequence">
+            <operations>
+                <!-- === Full Walls (50x cost, 7.11x HP) === -->
+
+                <!-- RB_RusticWall: 3 -> 150 stuff, 200 -> 1422 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_RusticWall"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>150</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_RusticWall"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>1422</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- RB_OrnateWall: 12 -> 600 stuff, Gold 2 -> 20, 300 -> 2133 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_OrnateWall"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>600</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_OrnateWall"]/costList/Gold</xpath>
+                    <value>
+                        <Gold>20</Gold>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_OrnateWall"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>2133</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- RB_ClerestoryWall: 3 -> 150 stuff, RB_Glass 2 -> 20, 200 -> 1422 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_ClerestoryWall"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>150</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_ClerestoryWall"]/costList/RB_Glass</xpath>
+                    <value>
+                        <RB_Glass>20</RB_Glass>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_ClerestoryWall"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>1422</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- RB_ReinforcedClerestoryWall: 3 -> 150 stuff, RB_BallisticGlass 2 -> 20, 300 -> 2133 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_ReinforcedClerestoryWall"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>150</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_ReinforcedClerestoryWall"]/costList/RB_BallisticGlass</xpath>
+                    <value>
+                        <RB_BallisticGlass>20</RB_BallisticGlass>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_ReinforcedClerestoryWall"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>2133</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- RB_GlassWall: 1 -> 50 stuff, RB_Glass 4 -> 40, 200 -> 1422 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_GlassWall"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>50</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_GlassWall"]/costList/RB_Glass</xpath>
+                    <value>
+                        <RB_Glass>40</RB_Glass>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_GlassWall"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>1422</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- RB_ReinforcedGlassWall: 1 -> 50 stuff, RB_BallisticGlass 4 -> 40, 300 -> 2133 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_ReinforcedGlassWall"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>50</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_ReinforcedGlassWall"]/costList/RB_BallisticGlass</xpath>
+                    <value>
+                        <RB_BallisticGlass>40</RB_BallisticGlass>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_ReinforcedGlassWall"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>2133</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- RB_CellWall: 5 -> 250 stuff, 250 -> 1778 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_CellWall"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>250</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_CellWall"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>1778</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- RB_BarriersWall: 5 -> 250 stuff, 200 -> 1422 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_BarriersWall"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>250</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_BarriersWall"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>1422</MaxHitPoints>
+                    </value>
+                </li>
+
+                <!-- === Wall Reinforcement (50x cost, 7.11x HP) === -->
+
+                <!-- RB_OverwallArmor: 15 -> 750 stuff, 750 -> 5333 HP -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_OverwallArmor"]/costStuffCount</xpath>
+                    <value>
+                        <costStuffCount>750</costStuffCount>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="RB_OverwallArmor"]/statBases/MaxHitPoints</xpath>
+                    <value>
+                        <MaxHitPoints>5333</MaxHitPoints>
+                    </value>
+                </li>
+            </operations>
+        </match>
+    </Operation>
+</Patch>
